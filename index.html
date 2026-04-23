@@ -38,7 +38,7 @@
     <h1>Snake Game</h1>
     <canvas id="gameCanvas" width="400" height="400"></canvas>
     <div class="score" id="score">Score: 0</div>
-    <div class="controls">Use arrow keys to control the snake</div>
+    <div class="controls">Use arrow keys or WASD to control the snake</div>
 
     <script>
         // Get canvas element and context
@@ -184,17 +184,22 @@
 
         // Handle keyboard input
         document.addEventListener('keydown', (e) => {
-            switch (e.key) {
-                case 'ArrowUp':
+            const key = e.key.toLowerCase();
+            switch (key) {
+                case 'arrowup':
+                case 'w':
                     if (direction !== 'down') direction = 'up';
                     break;
-                case 'ArrowDown':
+                case 'arrowdown':
+                case 's':
                     if (direction !== 'up') direction = 'down';
                     break;
-                case 'ArrowLeft':
+                case 'arrowleft':
+                case 'a':
                     if (direction !== 'right') direction = 'left';
                     break;
-                case 'ArrowRight':
+                case 'arrowright':
+                case 'd':
                     if (direction !== 'left') direction = 'right';
                     break;
             }
