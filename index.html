@@ -175,11 +175,34 @@
             ctx.fillStyle = 'red';
             ctx.fillRect(food.x, food.y, 10, 10);
             
-            // Draw snake
+            // Draw snake body
             ctx.fillStyle = 'green';
-            for (let segment of snake) {
+            for (let i = 1; i < snake.length; i++) {
+                const segment = snake[i];
                 ctx.fillRect(segment.x, segment.y, 10, 10);
             }
+
+            // Draw snake head with eyes
+            const head = snake[0];
+            ctx.fillStyle = '#0b8f0b';
+            ctx.fillRect(head.x, head.y, 10, 10);
+
+            let eye1 = { x: head.x + 2, y: head.y + 2 };
+            let eye2 = { x: head.x + 7, y: head.y + 2 };
+            if (direction === 'down') {
+                eye1 = { x: head.x + 2, y: head.y + 7 };
+                eye2 = { x: head.x + 7, y: head.y + 7 };
+            } else if (direction === 'left') {
+                eye1 = { x: head.x + 2, y: head.y + 2 };
+                eye2 = { x: head.x + 2, y: head.y + 7 };
+            } else if (direction === 'right') {
+                eye1 = { x: head.x + 7, y: head.y + 2 };
+                eye2 = { x: head.x + 7, y: head.y + 7 };
+            }
+
+            ctx.fillStyle = 'white';
+            ctx.fillRect(eye1.x, eye1.y, 2, 2);
+            ctx.fillRect(eye2.x, eye2.y, 2, 2);
         }
 
         // Handle keyboard input
